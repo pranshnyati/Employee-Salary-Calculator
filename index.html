@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{
+background-repeat:no-repeat;
+background-size:cover;
+background-image:url(https://theme.hstatic.net/200000334415/1000733062/14/logo.png?v=260);
+}
+</style>
+<title>A#1</title>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<div class="container my-5 w-70 bg-danger-subtle p-3 rounded-3">
+<header class="text-center text-primary bg-warning-subtle p-3 m-3 rounded-3">
+<h1>JM Group and Industry's</h1>
+<p>Manage employee information and calculate total monthy slaes.</p>
+</header>
+
+<div class="table-responsive">
+<table class="table table-striped table-bordered text-center">
+<thead class="table-white">
+<tr>
+<th>Name</th>
+<th>Position</th>
+<th>Monthly Salary($)</th>
+</tr>
+</thead>
+<tbody id="employeeTable"></tbody>
+</table>
+</div>
+
+<div class="text-center my-4">
+<button class="btn btn-primary" onclick="calculateTotalEmployeeSalary()">Calculate Total Salary</button>
+</div>
+<div class="my-4 alert alert-success text-center d-none" id="salaryAlert">
+<h5>Total Monthly Salary: $<span id="totalSalary"></span></h5>
+</div>
+</div>
+<script>
+const employees = [
+        { name: "John Doe", position: "Software Engineer", salary: 6500 },
+        { name: "Jane Smith", position: "Graphic Designer", salary: 5800 },
+{ name: "Alice Johnson", position: "Marketing Manager", salary: 6000 }
+];
+
+function getEmployees(){
+let tableBody = document.getElementById("employeeTable");
+tableBody.innerHTML = "";
+
+for(let i = 0; i < employees.length; i++){
+tableBody.innerHTML += `
+<tr>
+<td>${employees[i].name}</td>
+<td>${employees[i].position}</td>
+<td>${employees[i].salary}</td>
+</tr>
+`;
+}
+}
+getEmployees();
+
+function calculateTotalEmployeeSalary(){
+let total = 0;
+for(let i = 0; i < employees.length; i++){
+total += employees[i].salary;
+}
+
+document.getElementById("totalSalary").innerHTML = total;
+document.getElementById("salaryAlert").classList.remove("d-none");
+}
+</script>
+</body>
+</html>
